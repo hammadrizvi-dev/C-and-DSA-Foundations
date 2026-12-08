@@ -29,6 +29,10 @@ flowchart TD
     B -->|"Fractional Knapsack"| K["Greedy value/weight ratio: O(k log k)"]
 ```
 
+<p align="center">
+  <img src="docs/assets/sorting-benchmark.png" alt="C++17 sorting runtime comparison from Ubuntu CI" width="760">
+</p>
+
 ## Build and Run Tests
 
 Every push runs strict `-Wall -Wextra -Werror` C11 and C++17 checks via [`.github/workflows/c-dsa-ci.yml`](.github/workflows/c-dsa-ci.yml).
