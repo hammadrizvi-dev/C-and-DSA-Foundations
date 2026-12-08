@@ -1,0 +1,41 @@
+name: C and DSA CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile and run C fundamentals tests
+        run: |
+          mkdir -p build
+          gcc -std=c11 -Wall -Wextra -Werror -I01-c-fundamentals/include \
+            01-c-fundamentals/src/c_basics.c \
+            01-c-fundamentals/tests/test_c_fundamentals.c \
+            -o build/test_c
+          ./build/test_c
+          gcc -std=c11 -Wall -Wextra -Werror -I01-c-fundamentals/include \
+            01-c-fundamentals/src/c_basics.c \
+            01-c-fundamentals/examples/basics_demo.c \
+            -o build/basics_demo
+          ./build/basics_demo
+
+      - name: Compile and run C++ DSA tests and benchmarks
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -O2 -I02-algorithms-and-dsa/include \
+            02-algorithms-and-dsa/src/algorithms.cpp \
+            02-algorithms-and-dsa/tests/test_algorithms.cpp \
+            -o build/test_cpp
+          ./build/test_cpp
+          g++ -std=c++17 -Wall -Wextra -Werror -O2 -I02-algorithms-and-dsa/include \
+            02-algorithms-and-dsa/src/algorithms.cpp \
+            02-algorithms-and-dsa/cli/daa_demo.cpp \
+            -o build/daa_demo
+          ./build/daa_demo --bench
